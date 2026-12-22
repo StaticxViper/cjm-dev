@@ -1112,10 +1112,15 @@ def apply_nearby_fallback(city_entry, fields, session, result):
         result["fallback"] = {"used": False, "reason": "No listed place nearby on city-data.com"}
         return result
     slug, kind, miles = choice
+    _, state_name = normalize_state(state)
+    page_slug = f"{slug}-{slugify_name(state_name)}"
     logger.critical("City page missing for %s, %s; using listed place %s (%s)", city, state, slug, kind)
-    fallback = scrape_one({"city": city, "state": state, "slug": slug}, fields, session)
+    fallback = scrape_one({"city": city, "state": state, "slug": page_slug}, fields, session)
     if not fallback.get("ok"):
-        result["fallback"] = {"used": False, "reason": f"Listed place {slug} could not be read"}
+        result["fallback"] = {
+            "used": False,
+            "reason": f"Listed place {slug} could not be read: {fallback.get('error') or 'unknown error'}",
+        }
         return result
     abbr, _ = normalize_state(state)
     listed_name = slug.replace("-", " ")
