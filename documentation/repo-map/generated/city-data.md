@@ -17,6 +17,7 @@ flowchart LR
   scripts_city_data_city_data_scraper_py_CityDataSession_fetch["CityDataSession.fetch"]
   scripts_city_data_city_data_scraper_py__census_places["_census_places"]
   scripts_city_data_city_data_scraper_py__coerce_number["_coerce_number"]
+  scripts_city_data_city_data_scraper_py__listed_display_name["_listed_display_name"]
   scripts_city_data_city_data_scraper_py__should_block_request["_should_block_request"]
   scripts_city_data_city_data_scraper_py__year_cells["_year_cells"]
   scripts_city_data_city_data_scraper_py_apply_nearby_fallback["apply_nearby_fallback"]
@@ -63,6 +64,7 @@ flowchart LR
   scripts_city_data_city_data_scraper_py__coerce_number --> scripts_city_data_city_data_scraper_py_parse_float
   scripts_city_data_city_data_scraper_py__coerce_number --> scripts_city_data_city_data_scraper_py_parse_int
   scripts_city_data_city_data_scraper_py__coerce_number --> scripts_city_data_city_data_scraper_py_parse_percent
+  scripts_city_data_city_data_scraper_py__listed_display_name --> scripts_city_data_city_data_scraper_py_normalize_state
   scripts_city_data_city_data_scraper_py__year_cells --> scripts_city_data_city_data_scraper_py_parse_int
   scripts_city_data_city_data_scraper_py_apply_nearby_fallback --> scripts_city_data_city_data_scraper_py_choose_fallback_slug
   scripts_city_data_city_data_scraper_py_apply_nearby_fallback --> scripts_city_data_city_data_scraper_py_listed_slugs_for_state
