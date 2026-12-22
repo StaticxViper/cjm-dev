@@ -10,6 +10,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -284,7 +285,11 @@ class TestScrapeCities(unittest.TestCase):
 
     def test_missing_city_page_sets_error(self):
         session = FakeSession({})
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(
+            SCRAPER, "listed_slugs_for_state", return_value=[]
+        ), mock.patch.object(SCRAPER, "_census_places", return_value={}), mock.patch.object(
+            SCRAPER, "_http_get", side_effect=AssertionError("live HTTP call")
+        ):
             path = Path(tmp) / "city_data_output.json"
             payload = SCRAPER.scrape_cities(
                 {
