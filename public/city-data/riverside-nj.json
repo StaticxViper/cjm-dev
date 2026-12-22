@@ -1,0 +1,229 @@
+{
+  "city": "Riverside",
+  "state": "NJ",
+  "urls": {
+    "city": "https://www.city-data.com/city/Beverly-New-Jersey.html",
+    "crime": "https://www.city-data.com/crime/crime-Beverly-New-Jersey.html"
+  },
+  "ok": true,
+  "population": {
+    "year": 2024,
+    "total": 2543,
+    "urban_pct": 100.0,
+    "rural_pct": 0.0,
+    "change_since_2000_pct": -4.4,
+    "median_age": 39.9,
+    "males": 1178,
+    "females": 1365
+  },
+  "income": {
+    "year": 2024,
+    "median_household": 88939,
+    "per_capita": 36338,
+    "poverty_rate": 15.7
+  },
+  "housing": {
+    "median_home_value": 222950,
+    "median_gross_rent": 1325
+  },
+  "cost_of_living": {
+    "year": 2024,
+    "index": 99.7
+  },
+  "education": {
+    "hs_or_higher_pct": 92.8,
+    "bachelors_or_higher_pct": 26.5
+  },
+  "crime": {
+    "officers_per_1000": 3.13,
+    "by_year": [
+      {
+        "year": 2025,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 3,
+        "burglaries": 4,
+        "thefts": 34,
+        "auto_thefts": 1,
+        "arson": 0,
+        "crime_index": 90.8
+      },
+      {
+        "year": 2024,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 6,
+        "burglaries": 8,
+        "thefts": 22,
+        "auto_thefts": 3,
+        "arson": 1,
+        "crime_index": 114.3
+      },
+      {
+        "year": 2023,
+        "murders": 0,
+        "rapes": 1,
+        "robberies": 0,
+        "assaults": 5,
+        "burglaries": 1,
+        "thefts": 10,
+        "auto_thefts": 2,
+        "arson": 0,
+        "crime_index": 96.7
+      },
+      {
+        "year": 2022,
+        "murders": 1,
+        "rapes": 0,
+        "robberies": 1,
+        "assaults": 18,
+        "burglaries": 2,
+        "thefts": 26,
+        "auto_thefts": 3,
+        "arson": 0,
+        "crime_index": 294.3
+      },
+      {
+        "year": 2021,
+        "murders": 0,
+        "rapes": 4,
+        "robberies": 2,
+        "assaults": 13,
+        "burglaries": 3,
+        "thefts": 18,
+        "auto_thefts": 3,
+        "arson": 0,
+        "crime_index": 306.1
+      },
+      {
+        "year": 2020,
+        "murders": 1,
+        "rapes": 1,
+        "robberies": 0,
+        "assaults": 19,
+        "burglaries": 8,
+        "thefts": 18,
+        "auto_thefts": 0,
+        "arson": 1,
+        "crime_index": 318.8
+      },
+      {
+        "year": 2019,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 1,
+        "assaults": 10,
+        "burglaries": 9,
+        "thefts": 20,
+        "auto_thefts": 6,
+        "arson": 0,
+        "crime_index": 170.0
+      },
+      {
+        "year": 2018,
+        "murders": 0,
+        "rapes": 1,
+        "robberies": 0,
+        "assaults": 6,
+        "burglaries": 20,
+        "thefts": 22,
+        "auto_thefts": 2,
+        "arson": 0,
+        "crime_index": 177.8
+      },
+      {
+        "year": 2017,
+        "murders": 0,
+        "rapes": 1,
+        "robberies": 4,
+        "assaults": 12,
+        "burglaries": 10,
+        "thefts": 26,
+        "auto_thefts": 1,
+        "arson": 1,
+        "crime_index": 248.2
+      },
+      {
+        "year": 2016,
+        "murders": 1,
+        "rapes": 0,
+        "robberies": 11,
+        "assaults": 9,
+        "burglaries": 17,
+        "thefts": 31,
+        "auto_thefts": 4,
+        "arson": 1,
+        "crime_index": 385.5
+      },
+      {
+        "year": 2015,
+        "murders": 0,
+        "rapes": 1,
+        "robberies": 3,
+        "assaults": 9,
+        "burglaries": 29,
+        "thefts": 28,
+        "auto_thefts": 4,
+        "arson": 0,
+        "crime_index": 273.4
+      },
+      {
+        "year": 2014,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 9,
+        "assaults": 14,
+        "burglaries": 20,
+        "thefts": 32,
+        "auto_thefts": 1,
+        "arson": 1,
+        "crime_index": 322.4
+      },
+      {
+        "year": 2013,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 7,
+        "assaults": 7,
+        "burglaries": 13,
+        "thefts": 42,
+        "auto_thefts": 7,
+        "arson": 0,
+        "crime_index": 258.7
+      },
+      {
+        "year": 2012,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 4,
+        "assaults": 9,
+        "burglaries": 20,
+        "thefts": 31,
+        "auto_thefts": 3,
+        "arson": 2,
+        "crime_index": 226.6
+      }
+    ],
+    "index": 91.0,
+    "index_year": 2025,
+    "homicides": 0,
+    "vs_us_average": "2.5 times lower",
+    "yoy_change_pct": -21.0,
+    "violent_crime_rate": 58.7,
+    "property_crime_rate": 103.7
+  },
+  "fallback": {
+    "used": true,
+    "kind": "nearby",
+    "requested_city": "Riverside",
+    "requested_state": "NJ",
+    "listed_slug": "Beverly",
+    "listed_name": "Beverly",
+    "distance_miles": 2.7
+  },
+  "fallback_note": "City data isn't available for Riverside, NJ on city-data.com, so this shows nearby Beverly, NJ.",
+  "scraped_at": "2026-12-22T18:38:38.589687+00:00",
+  "published_at": "2026-12-22T18:38:54.054596+00:00"
+}

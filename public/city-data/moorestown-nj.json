@@ -1,0 +1,50 @@
+{
+  "city": "Moorestown",
+  "state": "NJ",
+  "urls": {
+    "city": "https://www.city-data.com/city/Moorestown-Lenola-New-Jersey.html",
+    "crime": "https://www.city-data.com/crime/crime-Moorestown-Lenola-New-Jersey.html"
+  },
+  "ok": true,
+  "population": {
+    "year": 2010,
+    "total": 14217,
+    "change_since_2000_pct": 2.6,
+    "median_age": 45.2,
+    "males": 6686,
+    "females": 7531
+  },
+  "income": {
+    "year": 2024,
+    "median_household": 137595,
+    "per_capita": 77548,
+    "poverty_rate": 7.1
+  },
+  "housing": {
+    "median_home_value": 630175,
+    "median_gross_rent": 1782
+  },
+  "cost_of_living": {
+    "year": 2024,
+    "index": 102.8
+  },
+  "education": {
+    "hs_or_higher_pct": 95.8,
+    "bachelors_or_higher_pct": 64.4
+  },
+  "crime": {
+    "error": "Crime page not found"
+  },
+  "fallback": {
+    "used": true,
+    "kind": "name_variant",
+    "requested_city": "Moorestown",
+    "requested_state": "NJ",
+    "listed_slug": "Moorestown-Lenola",
+    "listed_name": "Moorestown Lenola",
+    "distance_miles": null
+  },
+  "fallback_note": "City data isn't available for Moorestown, NJ on city-data.com, so this shows Moorestown Lenola, NJ.",
+  "scraped_at": "2026-12-22T18:38:38.589687+00:00",
+  "published_at": "2026-12-22T18:38:54.054429+00:00"
+}
