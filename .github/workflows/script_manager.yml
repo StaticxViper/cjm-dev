@@ -79,7 +79,7 @@ on:
         default: "workflow_call"
 
 permissions:
-  contents: read
+  contents: write
   actions: write
 
 # Each request_id is its own group, so a second trigger does not cancel the
@@ -197,6 +197,12 @@ jobs:
       - name: Sinks
         if: always()
         run: python -m scripts.script_manager sinks --summary run.json --from-contract contract.json
+      - name: Publish city data for token-free reads
+        if: always() && needs.prepare.outputs.script == 'city-data'
+        run: |
+          python scripts/city_data/publish_city_results.py || true
+          bash scripts/city_data/commit_published_results.sh || true
+
       - name: Upload artifact
         if: always()
         uses: actions/upload-artifact@v6
