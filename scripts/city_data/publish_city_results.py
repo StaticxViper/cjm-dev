@@ -7,7 +7,7 @@ without any token. The city key matches Property Portal's cityKey():
 lower-case city with non-alphanumerics turned into "-", then "-", then the
 lower-case state abbreviation.
 
-Usage: python scripts/city_data/publish_city_results.py [--input FILE] [--dest DIR]
+Import main() from this module to publish; it is a helper, not a Script Manager script.
 """
 from __future__ import annotations
 
@@ -68,5 +68,3 @@ def main(argv=None) -> int:
     return 0
 
 
-if __name__ == "__main__":
-    sys.exit(main())
