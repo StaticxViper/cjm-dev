@@ -1,0 +1,218 @@
+{
+  "city": "Washington",
+  "state": "DC",
+  "urls": {
+    "city": "https://www.city-data.com/city/Washington-District-of-Columbia.html",
+    "crime": "https://www.city-data.com/crime/crime-Washington-District-of-Columbia.html"
+  },
+  "ok": true,
+  "population": {
+    "year": 2024,
+    "total": 702250,
+    "urban_pct": 100.0,
+    "rural_pct": 0.0,
+    "change_since_2000_pct": 22.8,
+    "median_age": 34.9,
+    "males": 332062,
+    "females": 370188
+  },
+  "income": {
+    "year": 2024,
+    "median_household": 109707,
+    "per_capita": 76604,
+    "poverty_rate": 17.3
+  },
+  "housing": {
+    "median_home_value": 733400,
+    "median_gross_rent": 1931
+  },
+  "cost_of_living": {
+    "year": 2024,
+    "index": 122.5
+  },
+  "education": {
+    "hs_or_higher_pct": 92.0,
+    "bachelors_or_higher_pct": 65.5
+  },
+  "crime": {
+    "officers_per_1000": 4.32,
+    "by_year": [
+      {
+        "year": 2025,
+        "murders": 115,
+        "rapes": 167,
+        "robberies": 2198,
+        "assaults": 2707,
+        "burglaries": 1346,
+        "thefts": 15497,
+        "auto_thefts": 4530,
+        "arson": 0,
+        "crime_index": 380.7
+      },
+      {
+        "year": 2024,
+        "murders": 181,
+        "rapes": 249,
+        "robberies": 3108,
+        "assaults": 3035,
+        "burglaries": 1708,
+        "thefts": 18386,
+        "auto_thefts": 5377,
+        "arson": 0,
+        "crime_index": 482.1
+      },
+      {
+        "year": 2023,
+        "murders": 267,
+        "rapes": 282,
+        "robberies": 3792,
+        "assaults": 2808,
+        "burglaries": 1666,
+        "thefts": 19758,
+        "auto_thefts": 6866,
+        "arson": 1,
+        "crime_index": 576.6
+      },
+      {
+        "year": 2022,
+        "murders": 207,
+        "rapes": 303,
+        "robberies": 2179,
+        "assaults": 2356,
+        "burglaries": 1354,
+        "thefts": 18355,
+        "auto_thefts": 3816,
+        "arson": 0,
+        "crime_index": 434.0
+      },
+      {
+        "year": 2021,
+        "murders": 116,
+        "rapes": 129,
+        "robberies": 1010,
+        "assaults": 1236,
+        "burglaries": 769,
+        "thefts": 8955,
+        "auto_thefts": 1694,
+        "arson": 3,
+        "crime_index": 213.9
+      },
+      {
+        "year": 2020,
+        "murders": 198,
+        "rapes": 307,
+        "robberies": 2208,
+        "assaults": 4115,
+        "burglaries": 1963,
+        "thefts": 19126,
+        "auto_thefts": 3370,
+        "arson": 0,
+        "crime_index": 462.8
+      },
+      {
+        "year": 2019,
+        "murders": 166,
+        "rapes": 342,
+        "robberies": 2359,
+        "assaults": 4029,
+        "burglaries": 1840,
+        "thefts": 25827,
+        "auto_thefts": 2298,
+        "arson": 0,
+        "crime_index": 490.9
+      },
+      {
+        "year": 2018,
+        "murders": 160,
+        "rapes": 445,
+        "robberies": 2157,
+        "assaults": 3851,
+        "burglaries": 1786,
+        "thefts": 25658,
+        "auto_thefts": 2549,
+        "arson": 1,
+        "crime_index": 490.9
+      },
+      {
+        "year": 2017,
+        "murders": 116,
+        "rapes": 443,
+        "robberies": 2351,
+        "assaults": 3674,
+        "burglaries": 1808,
+        "thefts": 24490,
+        "auto_thefts": 2545,
+        "arson": 0,
+        "crime_index": 480.7
+      },
+      {
+        "year": 2016,
+        "murders": 137,
+        "rapes": 527,
+        "robberies": 3149,
+        "assaults": 3897,
+        "burglaries": 2360,
+        "thefts": 26402,
+        "auto_thefts": 2899,
+        "arson": 0,
+        "crime_index": 568.6
+      },
+      {
+        "year": 2015,
+        "murders": 162,
+        "rapes": 494,
+        "robberies": 3404,
+        "assaults": 4024,
+        "burglaries": 2971,
+        "thefts": 24194,
+        "auto_thefts": 3194,
+        "arson": 0,
+        "crime_index": 591.5
+      },
+      {
+        "year": 2014,
+        "murders": 105,
+        "rapes": 470,
+        "robberies": 3231,
+        "assaults": 4004,
+        "burglaries": 3463,
+        "thefts": 25881,
+        "auto_thefts": 3683,
+        "arson": 0,
+        "crime_index": 596.2
+      },
+      {
+        "year": 2013,
+        "murders": 103,
+        "rapes": 393,
+        "robberies": 3660,
+        "assaults": 3724,
+        "burglaries": 3314,
+        "thefts": 23108,
+        "auto_thefts": 3147,
+        "arson": 0,
+        "crime_index": 583.4
+      },
+      {
+        "year": 2012,
+        "murders": 88,
+        "rapes": 236,
+        "robberies": 3725,
+        "assaults": 3399,
+        "burglaries": 3519,
+        "thefts": 22196,
+        "auto_thefts": 3549,
+        "arson": 50,
+        "crime_index": 566.2
+      }
+    ],
+    "index": 381.0,
+    "index_year": 2025,
+    "homicides": 115,
+    "yoy_change_pct": -21.0,
+    "violent_crime_rate": 410.8,
+    "property_crime_rate": 248.5
+  },
+  "scraped_at": "2026-12-22T18:43:13.217919+00:00",
+  "published_at": "2026-12-22T18:43:30.832789+00:00"
+}

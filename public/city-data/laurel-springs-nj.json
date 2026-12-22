@@ -1,0 +1,219 @@
+{
+  "city": "Laurel Springs",
+  "state": "NJ",
+  "urls": {
+    "city": "https://www.city-data.com/city/Laurel-Springs-New-Jersey.html",
+    "crime": "https://www.city-data.com/crime/crime-Laurel-Springs-New-Jersey.html"
+  },
+  "ok": true,
+  "population": {
+    "year": 2024,
+    "total": 2003,
+    "urban_pct": 100.0,
+    "rural_pct": 0.0,
+    "change_since_2000_pct": 1.7,
+    "median_age": 36.8,
+    "males": 994,
+    "females": 1009
+  },
+  "income": {
+    "year": 2024,
+    "median_household": 123983,
+    "per_capita": 46468,
+    "poverty_rate": 4.3
+  },
+  "housing": {
+    "median_home_value": 325918,
+    "median_gross_rent": 1207
+  },
+  "cost_of_living": {
+    "year": 2024,
+    "index": 99.5
+  },
+  "education": {
+    "hs_or_higher_pct": 94.8,
+    "bachelors_or_higher_pct": 39.6
+  },
+  "crime": {
+    "officers_per_1000": 3.49,
+    "by_year": [
+      {
+        "year": 2025,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 0,
+        "burglaries": 1,
+        "thefts": 8,
+        "auto_thefts": 2,
+        "arson": 1,
+        "crime_index": 27.4
+      },
+      {
+        "year": 2024,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 2,
+        "burglaries": 7,
+        "thefts": 16,
+        "auto_thefts": 2,
+        "arson": 0,
+        "crime_index": 83.3
+      },
+      {
+        "year": 2023,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 0,
+        "burglaries": 4,
+        "thefts": 11,
+        "auto_thefts": 3,
+        "arson": 0,
+        "crime_index": 48.4
+      },
+      {
+        "year": 2022,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 1,
+        "assaults": 3,
+        "burglaries": 2,
+        "thefts": 12,
+        "auto_thefts": 1,
+        "arson": 0,
+        "crime_index": 81.2
+      },
+      {
+        "year": 2021,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 1,
+        "burglaries": 2,
+        "thefts": 13,
+        "auto_thefts": 1,
+        "arson": 0,
+        "crime_index": 48.6
+      },
+      {
+        "year": 2020,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 1,
+        "assaults": 4,
+        "burglaries": 1,
+        "thefts": 11,
+        "auto_thefts": 0,
+        "arson": 0,
+        "crime_index": 86.6
+      },
+      {
+        "year": 2019,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 1,
+        "assaults": 1,
+        "burglaries": 6,
+        "thefts": 12,
+        "auto_thefts": 1,
+        "arson": 0,
+        "crime_index": 79.6
+      },
+      {
+        "year": 2018,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 2,
+        "burglaries": 5,
+        "thefts": 16,
+        "auto_thefts": 1,
+        "arson": 0,
+        "crime_index": 79.2
+      },
+      {
+        "year": 2017,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 2,
+        "assaults": 0,
+        "burglaries": 24,
+        "thefts": 19,
+        "auto_thefts": 0,
+        "arson": 1,
+        "crime_index": 161.0
+      },
+      {
+        "year": 2016,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 1,
+        "burglaries": 8,
+        "thefts": 35,
+        "auto_thefts": 0,
+        "arson": 0,
+        "crime_index": 115.5
+      },
+      {
+        "year": 2015,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 1,
+        "burglaries": 18,
+        "thefts": 33,
+        "auto_thefts": 0,
+        "arson": 0,
+        "crime_index": 148.7
+      },
+      {
+        "year": 2014,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 2,
+        "assaults": 0,
+        "burglaries": 12,
+        "thefts": 20,
+        "auto_thefts": 3,
+        "arson": 0,
+        "crime_index": 130.9
+      },
+      {
+        "year": 2013,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 1,
+        "assaults": 0,
+        "burglaries": 19,
+        "thefts": 24,
+        "auto_thefts": 1,
+        "arson": 0,
+        "crime_index": 140.5
+      },
+      {
+        "year": 2012,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 1,
+        "assaults": 1,
+        "burglaries": 29,
+        "thefts": 44,
+        "auto_thefts": 2,
+        "arson": 0,
+        "crime_index": 232.3
+      }
+    ],
+    "index": 27.0,
+    "index_year": 2025,
+    "homicides": 0,
+    "vs_us_average": "8.3 times lower",
+    "yoy_change_pct": -67.0,
+    "violent_crime_rate": 0.0,
+    "property_crime_rate": 44.8
+  },
+  "scraped_at": "2026-12-22T18:43:13.217919+00:00",
+  "published_at": "2026-12-22T18:43:30.831702+00:00"
+}

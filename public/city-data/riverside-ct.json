@@ -1,0 +1,39 @@
+{
+  "city": "Riverside",
+  "state": "CT",
+  "urls": {
+    "city": "https://www.city-data.com/city/Riverside-Connecticut.html",
+    "crime": "https://www.city-data.com/crime/crime-Riverside-Connecticut.html"
+  },
+  "ok": true,
+  "population": {
+    "year": 2010,
+    "total": 8416,
+    "median_age": 40.9,
+    "males": 4249,
+    "females": 4167
+  },
+  "income": {
+    "year": 2024,
+    "median_household": 116197,
+    "per_capita": 74911,
+    "poverty_rate": 3.3
+  },
+  "housing": {
+    "median_home_value": 655157,
+    "median_gross_rent": 3646
+  },
+  "cost_of_living": {
+    "year": 2024,
+    "index": 134.4
+  },
+  "education": {
+    "hs_or_higher_pct": 97.8,
+    "bachelors_or_higher_pct": 78.8
+  },
+  "crime": {
+    "error": "Crime page not found"
+  },
+  "scraped_at": "2026-12-22T18:43:13.217919+00:00",
+  "published_at": "2026-12-22T18:43:30.832309+00:00"
+}

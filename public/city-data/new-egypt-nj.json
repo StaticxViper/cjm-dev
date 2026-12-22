@@ -1,0 +1,40 @@
+{
+  "city": "New Egypt",
+  "state": "NJ",
+  "urls": {
+    "city": "https://www.city-data.com/city/New-Egypt-New-Jersey.html",
+    "crime": "https://www.city-data.com/crime/crime-New-Egypt-New-Jersey.html"
+  },
+  "ok": true,
+  "population": {
+    "year": 2010,
+    "total": 2512,
+    "change_since_2000_pct": -0.3,
+    "median_age": 41.9,
+    "males": 1381,
+    "females": 1131
+  },
+  "income": {
+    "year": 2024,
+    "median_household": 79475,
+    "per_capita": 37358,
+    "poverty_rate": 8.4
+  },
+  "housing": {
+    "median_home_value": 404359,
+    "median_gross_rent": 1763
+  },
+  "cost_of_living": {
+    "year": 2024,
+    "index": 116.7
+  },
+  "education": {
+    "hs_or_higher_pct": 92.1,
+    "bachelors_or_higher_pct": 29.6
+  },
+  "crime": {
+    "error": "Crime page not found"
+  },
+  "scraped_at": "2026-12-22T18:43:13.217919+00:00",
+  "published_at": "2026-12-22T18:43:30.831984+00:00"
+}

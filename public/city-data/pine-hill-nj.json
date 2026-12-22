@@ -1,0 +1,206 @@
+{
+  "city": "Pine Hill",
+  "state": "NJ",
+  "urls": {
+    "city": "https://www.city-data.com/city/Pine-Hill-New-Jersey.html",
+    "crime": "https://www.city-data.com/crime/crime-Pine-Hill-New-Jersey.html"
+  },
+  "ok": true,
+  "population": {
+    "year": 2024,
+    "total": 10894,
+    "urban_pct": 100.0,
+    "rural_pct": 0.0,
+    "change_since_2000_pct": 0.1,
+    "median_age": 34.8,
+    "males": 5348,
+    "females": 5546
+  },
+  "income": {
+    "year": 2024,
+    "median_household": 75787,
+    "per_capita": 38370,
+    "poverty_rate": 15.7
+  },
+  "housing": {
+    "median_home_value": 238664,
+    "median_gross_rent": 1442
+  },
+  "cost_of_living": {
+    "year": 2024,
+    "index": 100.3
+  },
+  "education": {
+    "hs_or_higher_pct": 93.5,
+    "bachelors_or_higher_pct": 21.5
+  },
+  "crime": {
+    "officers_per_1000": 2.18,
+    "by_year": [
+      {
+        "year": 2025,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 1,
+        "assaults": 19,
+        "burglaries": 18,
+        "thefts": 65,
+        "auto_thefts": 15,
+        "arson": 2,
+        "crime_index": 83.9
+      },
+      {
+        "year": 2024,
+        "murders": 1,
+        "rapes": 0,
+        "robberies": 3,
+        "assaults": 21,
+        "burglaries": 30,
+        "thefts": 95,
+        "auto_thefts": 25,
+        "arson": 3,
+        "crime_index": 136.0
+      },
+      {
+        "year": 2023,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 4,
+        "assaults": 20,
+        "burglaries": 72,
+        "thefts": 93,
+        "auto_thefts": 14,
+        "arson": 1,
+        "crime_index": 140.0
+      },
+      {
+        "year": 2022,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 1,
+        "assaults": 6,
+        "burglaries": 1,
+        "thefts": 10,
+        "auto_thefts": 0,
+        "arson": 0,
+        "crime_index": 18.4
+      },
+      {
+        "year": 2020,
+        "murders": 1,
+        "rapes": 2,
+        "robberies": 6,
+        "assaults": 23,
+        "burglaries": 35,
+        "thefts": 112,
+        "auto_thefts": 20,
+        "arson": 2,
+        "crime_index": 177.7
+      },
+      {
+        "year": 2019,
+        "murders": 0,
+        "rapes": 1,
+        "robberies": 4,
+        "assaults": 25,
+        "burglaries": 29,
+        "thefts": 110,
+        "auto_thefts": 4,
+        "arson": 0,
+        "crime_index": 132.0
+      },
+      {
+        "year": 2018,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 9,
+        "assaults": 16,
+        "burglaries": 45,
+        "thefts": 114,
+        "auto_thefts": 3,
+        "arson": 3,
+        "crime_index": 132.8
+      },
+      {
+        "year": 2017,
+        "murders": 1,
+        "rapes": 0,
+        "robberies": 9,
+        "assaults": 22,
+        "burglaries": 68,
+        "thefts": 170,
+        "auto_thefts": 11,
+        "arson": 4,
+        "crime_index": 202.9
+      },
+      {
+        "year": 2016,
+        "murders": 0,
+        "rapes": 2,
+        "robberies": 8,
+        "assaults": 11,
+        "burglaries": 52,
+        "thefts": 125,
+        "auto_thefts": 15,
+        "arson": 2,
+        "crime_index": 152.6
+      },
+      {
+        "year": 2015,
+        "murders": 0,
+        "rapes": 2,
+        "robberies": 4,
+        "assaults": 34,
+        "burglaries": 69,
+        "thefts": 185,
+        "auto_thefts": 13,
+        "arson": 1,
+        "crime_index": 217.6
+      },
+      {
+        "year": 2014,
+        "murders": 1,
+        "rapes": 0,
+        "robberies": 9,
+        "assaults": 29,
+        "burglaries": 80,
+        "thefts": 209,
+        "auto_thefts": 8,
+        "arson": 1,
+        "crime_index": 237.2
+      },
+      {
+        "year": 2013,
+        "murders": 1,
+        "rapes": 2,
+        "robberies": 10,
+        "assaults": 33,
+        "burglaries": 91,
+        "thefts": 171,
+        "auto_thefts": 12,
+        "arson": 1,
+        "crime_index": 255.7
+      },
+      {
+        "year": 2012,
+        "murders": 0,
+        "rapes": 3,
+        "robberies": 13,
+        "assaults": 26,
+        "burglaries": 98,
+        "thefts": 158,
+        "auto_thefts": 10,
+        "arson": 6,
+        "crime_index": 248.0
+      }
+    ],
+    "index": 84.0,
+    "index_year": 2025,
+    "homicides": 0,
+    "yoy_change_pct": -38.0,
+    "violent_crime_rate": 91.6,
+    "property_crime_rate": 83.4
+  },
+  "scraped_at": "2026-12-22T18:43:13.217919+00:00",
+  "published_at": "2026-12-22T18:43:30.832224+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "city": "Glendora",
+  "state": "NJ",
+  "urls": {
+    "city": "https://www.city-data.com/city/Glendora-New-Jersey.html",
+    "crime": "https://www.city-data.com/crime/crime-Glendora-New-Jersey.html"
+  },
+  "ok": true,
+  "population": {
+    "year": 2010,
+    "total": 4750,
+    "change_since_2000_pct": -3.2,
+    "median_age": 40.0,
+    "males": 2178,
+    "females": 2572
+  },
+  "income": {
+    "year": 2024,
+    "median_household": 102374,
+    "per_capita": 36998,
+    "poverty_rate": 10.6
+  },
+  "housing": {
+    "median_home_value": 291506,
+    "median_gross_rent": 1007
+  },
+  "cost_of_living": {
+    "year": 2024,
+    "index": 99.6
+  },
+  "education": {
+    "hs_or_higher_pct": 93.4,
+    "bachelors_or_higher_pct": 20.0
+  },
+  "crime": {
+    "error": "Crime page not found"
+  },
+  "scraped_at": "2026-12-22T18:43:13.217919+00:00",
+  "published_at": "2026-12-22T18:43:30.831547+00:00"
+}

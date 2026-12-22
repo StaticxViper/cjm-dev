@@ -1,0 +1,207 @@
+{
+  "city": "Southampton",
+  "state": "NY",
+  "urls": {
+    "city": "https://www.city-data.com/city/Southampton-New-York.html",
+    "crime": "https://www.city-data.com/crime/crime-Southampton-New-York.html"
+  },
+  "ok": true,
+  "population": {
+    "year": 2024,
+    "total": 4693,
+    "urban_pct": 97.0,
+    "rural_pct": 3.0,
+    "change_since_2000_pct": 18.4,
+    "median_age": 56.2,
+    "males": 2252,
+    "females": 2441
+  },
+  "income": {
+    "year": 2024,
+    "median_household": 200000,
+    "per_capita": 158958,
+    "poverty_rate": 4.8
+  },
+  "housing": {
+    "median_home_value": 1000000,
+    "median_gross_rent": 2454
+  },
+  "cost_of_living": {
+    "year": 2024,
+    "index": 161.1
+  },
+  "education": {
+    "hs_or_higher_pct": 98.6,
+    "bachelors_or_higher_pct": 62.5
+  },
+  "crime": {
+    "officers_per_1000": 1.77,
+    "by_year": [
+      {
+        "year": 2025,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 1,
+        "assaults": 3,
+        "burglaries": 3,
+        "thefts": 51,
+        "auto_thefts": 2,
+        "arson": 0,
+        "crime_index": 70.0
+      },
+      {
+        "year": 2024,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 2,
+        "burglaries": 4,
+        "thefts": 59,
+        "auto_thefts": 6,
+        "arson": 0,
+        "crime_index": 75.6
+      },
+      {
+        "year": 2023,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 1,
+        "burglaries": 1,
+        "thefts": 47,
+        "auto_thefts": 2,
+        "arson": 0,
+        "crime_index": 49.6
+      },
+      {
+        "year": 2022,
+        "murders": 0,
+        "rapes": 1,
+        "robberies": 0,
+        "assaults": 1,
+        "burglaries": 5,
+        "thefts": 48,
+        "auto_thefts": 8,
+        "arson": 0,
+        "crime_index": 84.3
+      },
+      {
+        "year": 2020,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 0,
+        "burglaries": 1,
+        "thefts": 42,
+        "auto_thefts": 2,
+        "arson": 0,
+        "crime_index": 57.4
+      },
+      {
+        "year": 2019,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 1,
+        "burglaries": 6,
+        "thefts": 38,
+        "auto_thefts": 4,
+        "arson": 0,
+        "crime_index": 74.0
+      },
+      {
+        "year": 2018,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 0,
+        "burglaries": 4,
+        "thefts": 47,
+        "auto_thefts": 2,
+        "arson": 0,
+        "crime_index": 69.6
+      },
+      {
+        "year": 2017,
+        "murders": 0,
+        "rapes": 1,
+        "robberies": 0,
+        "assaults": 1,
+        "burglaries": 5,
+        "thefts": 69,
+        "auto_thefts": 10,
+        "arson": 0,
+        "crime_index": 148.4
+      },
+      {
+        "year": 2016,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 2,
+        "burglaries": 12,
+        "thefts": 81,
+        "auto_thefts": 3,
+        "arson": 0,
+        "crime_index": 143.2
+      },
+      {
+        "year": 2015,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 1,
+        "assaults": 2,
+        "burglaries": 6,
+        "thefts": 88,
+        "auto_thefts": 1,
+        "arson": 0,
+        "crime_index": 146.2
+      },
+      {
+        "year": 2014,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 2,
+        "burglaries": 6,
+        "thefts": 77,
+        "auto_thefts": 1,
+        "arson": 0,
+        "crime_index": 126.0
+      },
+      {
+        "year": 2013,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 1,
+        "assaults": 2,
+        "burglaries": 9,
+        "thefts": 105,
+        "auto_thefts": 4,
+        "arson": 0,
+        "crime_index": 185.1
+      },
+      {
+        "year": 2012,
+        "murders": 0,
+        "rapes": 0,
+        "robberies": 0,
+        "assaults": 1,
+        "burglaries": 11,
+        "thefts": 107,
+        "auto_thefts": 2,
+        "arson": 0,
+        "crime_index": 172.5
+      }
+    ],
+    "index": 70.0,
+    "index_year": 2025,
+    "homicides": 0,
+    "vs_us_average": "3.3 times lower",
+    "yoy_change_pct": -7.0,
+    "violent_crime_rate": 42.3,
+    "property_crime_rate": 72.9
+  },
+  "scraped_at": "2026-12-22T18:43:13.217919+00:00",
+  "published_at": "2026-12-22T18:43:30.832611+00:00"
+}
