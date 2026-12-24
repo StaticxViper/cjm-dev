@@ -10,7 +10,7 @@
 python city_data_scraper.py --input cities.json --output-path city_profiles.json
 ```
 
-**Script Manager:** `city-data`. `python -m scripts.script_manager run city-data`. The Apify copy lives in [`scripts/apify-scripts/city-data/`](../apify-scripts/city-data/). `ci.yml` runs the unit tests, including the Actor tests, on every pull request. No separate schedule workflow.
+**Script Manager:** `city-data`. `python -m scripts.script_manager run city-data`. The Apify copy lives in [`scripts/apify-scripts/city-data/`](../apify-scripts/city-data/). `ci.yml` runs the unit tests, including the Actor tests, on every pull request. `.github/workflows/city_data_publish.yml` scrapes cities Property Portal still needs and publishes the results to `city-data-results`.
 
 **Secrets:** none. Optional `MVLLC_LOGS_KEY` for log upload.
 

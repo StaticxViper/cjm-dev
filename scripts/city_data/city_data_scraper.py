@@ -364,6 +364,7 @@ def normalize_config(data):
         raise ValueError("timeout_ms must be > 0.")
 
     out["headless"] = bool(out.get("headless", True))
+    out["no_fallback"] = bool(out.get("no_fallback", False))
     return out
 
 
@@ -407,6 +408,8 @@ def resolve_config(args):
         base["timeout_ms"] = args.timeout_ms
     if args.headless is not None:
         base["headless"] = args.headless
+    if getattr(args, "no_fallback", False):
+        base["no_fallback"] = True
     return normalize_config(base)
 
 
@@ -962,6 +965,220 @@ class CityDataSession:
         return 0, "", str(last_error)
 
 
+
+# --- Nearby-city fallback (issue #214) -------------------------------------
+# When city-data.com has no page for a requested town (HTTP 404), look up a
+# listed place instead: first a listed name variant of the same town (for
+# example Moorestown -> Moorestown-Lenola), otherwise the nearest listed place
+# in the same state by Census centroid. The result keeps the requested city and
+# state so callers can key it by the town they asked for, and carries metadata
+# naming the listed place that was used.
+
+FALLBACK_MAX_MILES = 15.0
+NAME_VARIANT_MAX_MILES = 5.0
+_STATE_FIPS = {
+    "AL": "01", "AK": "02", "AZ": "04", "AR": "05", "CA": "06", "CO": "08", "CT": "09",
+    "DE": "10", "DC": "11", "FL": "12", "GA": "13", "HI": "15", "ID": "16", "IL": "17",
+    "IN": "18", "IA": "19", "KS": "20", "KY": "21", "LA": "22", "ME": "23", "MD": "24",
+    "MA": "25", "MI": "26", "MN": "27", "MS": "28", "MO": "29", "MT": "30", "NE": "31",
+    "NV": "32", "NH": "33", "NJ": "34", "NM": "35", "NY": "36", "NC": "37", "ND": "38",
+    "OH": "39", "OK": "40", "OR": "41", "PA": "42", "RI": "44", "SC": "45", "SD": "46",
+    "TN": "47", "TX": "48", "UT": "49", "VT": "50", "VA": "51", "WA": "53", "WV": "54",
+    "WI": "55", "WY": "56",
+}
+_TIGERWEB = (
+    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/"
+    "Places_CouSub_ConCity_SubMCD/MapServer/{layer}/query"
+)
+_state_index_cache = {}
+_state_index_names = {}
+_census_cache = {}
+
+
+def _http_get(url, timeout=30):
+    import urllib.request
+
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (cjm-dev city-data)"})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.read().decode("utf-8", errors="ignore")
+
+
+def listed_slugs_for_state(state):
+    """Slugs of every place city-data.com lists for a state (bigger and smaller lists)."""
+    import html as html_lib
+
+    abbr, state_name = normalize_state(state)
+    if abbr in _state_index_cache:
+        return _state_index_cache[abbr]
+    state_token = slugify_name(state_name)
+    page = _http_get(f"{BASE_URL}/city/{state_token}.html")
+    slugs = set(re.findall(r'javascript:l\("([^"]+)"\)', page))
+    for href in re.findall(r"href='([^']+-" + re.escape(state_token) + r"\.html)'", page):
+        slugs.add(html_lib.unescape(href)[: -(len(state_token) + 6)])
+    slugs = sorted(s for s in slugs if s and "/" not in s)
+    _state_index_cache[abbr] = slugs
+    return slugs
+
+
+def _census_places(state):
+    """Lowercase base name -> (lat, lon) for county subdivisions and places in a state."""
+    import urllib.parse
+
+    abbr, _ = normalize_state(state)
+    if abbr in _census_cache:
+        return _census_cache[abbr]
+    fips = _STATE_FIPS.get(abbr)
+    places = {}
+    complete = True
+    if fips:
+        for layer in (1, 4, 5):  # county subdivisions, incorporated places, CDPs
+            query = urllib.parse.urlencode({
+                "where": f"STATE='{fips}'",
+                "outFields": "BASENAME,CENTLAT,CENTLON",
+                "returnGeometry": "false",
+                "f": "json",
+            })
+            try:
+                data = json.loads(_http_get(f"{_TIGERWEB.format(layer=layer)}?{query}", timeout=60))
+            except Exception as exc:  # network problems just disable distance matching
+                logger.error("Census place lookup failed: %s", exc)
+                complete = False
+                continue
+            for feature in data.get("features", []):
+                attrs = feature.get("attributes", {})
+                name = str(attrs.get("BASENAME") or "").strip().lower()
+                try:
+                    point = (float(attrs["CENTLAT"]), float(attrs["CENTLON"]))
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if name:
+                    places.setdefault(name, point)
+    if complete and places:
+        _census_cache[abbr] = places
+    return places
+
+
+def _miles(a, b):
+    import math
+
+    radius = 3958.8
+    lat1, lon1 = math.radians(a[0]), math.radians(a[1])
+    lat2, lon2 = math.radians(b[0]), math.radians(b[1])
+    h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    return 2 * radius * math.asin(math.sqrt(h))
+
+
+def _place_point(places, name):
+    key = name.strip().lower()
+    if key in places:
+        return places[key]
+    # "Moorestown-Lenola" -> try "Moorestown"
+    head = re.split(r"[-\s]", key)[0]
+    return places.get(head)
+
+
+def _listed_place_point(places, slug, slugs):
+    """Centroid for a listed slug. Do not borrow another listed city's point."""
+    key = slug.replace("-", " ").strip().lower()
+    if key in places:
+        return places[key]
+    hyphen_key = slug.strip().lower()
+    if hyphen_key in places:
+        return places[hyphen_key]
+    head = re.split(r"[-\s]", hyphen_key)[0]
+    listed = {s.lower() for s in slugs} | {s.replace("-", " ").lower() for s in slugs}
+    # Moorestown-Lenola can use Moorestown's centroid when Moorestown itself is not listed.
+    if head and slug.lower() != head and head not in listed:
+        return places.get(head)
+    return None
+
+
+def _listed_display_name(slug, state):
+    """Display name city-data.com uses for a listed slug, falling back to the slug text."""
+    names = _state_index_names.get(normalize_state(state)[0], {})
+    return names.get(slug) or slug
+
+
+def choose_fallback_slug(city, state, slugs, places):
+    """Return (slug, kind, miles) of the listed place to use, or None."""
+    wanted = slugify_name(city)
+    origin = _place_point(places, city)
+    # A listed slug that extends the requested name (Moorestown -> Moorestown-Lenola)
+    # counts as the same place only when the Census centroid confirms it is close.
+    variants = sorted(
+        (s for s in slugs if s.lower().startswith(wanted.lower() + "-")), key=len
+    )
+    if variants and origin:
+        for slug in variants:
+            point = places.get(slug.replace("-", " ").lower()) or _place_point(places, slug.replace("-", " "))
+            if point and _miles(origin, point) <= NAME_VARIANT_MAX_MILES:
+                return slug, "name_variant", round(_miles(origin, point), 1)
+    origin = _place_point(places, city)
+    if not origin:
+        return None
+    best = None
+    for slug in slugs:
+        point = _listed_place_point(places, slug, slugs)
+        if not point:
+            continue
+        distance = _miles(origin, point)
+        if best is None or distance < best[0]:
+            best = (distance, slug)
+    if best and best[0] <= FALLBACK_MAX_MILES:
+        return best[1], "nearby", round(best[0], 1)
+    return None
+
+
+def apply_nearby_fallback(city_entry, fields, session, result):
+    """Replace a 404 result with data from a listed variant or nearby place."""
+    city, state = city_entry["city"], city_entry["state"]
+    try:
+        slugs = listed_slugs_for_state(state)
+    except Exception as exc:
+        logger.error("Could not load the city-data.com list for %s: %s", state, exc)
+        return result
+    choice = choose_fallback_slug(city, state, slugs, {})
+    if choice is None:
+        try:
+            places = _census_places(state)
+        except Exception as exc:
+            logger.error("Census lookup failed: %s", exc)
+            places = {}
+        choice = choose_fallback_slug(city, state, slugs, places)
+    if choice is None:
+        result["fallback"] = {"used": False, "reason": "No listed place nearby on city-data.com"}
+        return result
+    slug, kind, miles = choice
+    _, state_name = normalize_state(state)
+    page_slug = f"{slug}-{slugify_name(state_name)}"
+    logger.info("City page missing for %s, %s; using listed place %s (%s)", city, state, slug, kind)
+    fallback = scrape_one({"city": city, "state": state, "slug": page_slug}, fields, session)
+    if not fallback.get("ok"):
+        result["fallback"] = {
+            "used": False,
+            "reason": f"Listed place {slug} could not be read: {fallback.get('error') or 'unknown error'}",
+        }
+        return result
+    abbr, _ = normalize_state(state)
+    listed_name = _listed_display_name(slug, state)
+    fallback["city"] = city
+    fallback["state"] = state
+    fallback["fallback"] = {
+        "used": True,
+        "kind": kind,
+        "requested_city": city,
+        "requested_state": abbr,
+        "listed_slug": slug,
+        "listed_name": listed_name,
+        "distance_miles": miles,
+    }
+    fallback["fallback_note"] = (
+        f"City data isn't available for {city}, {abbr} on city-data.com, so this shows "
+        + (f"{listed_name}, {abbr}." if kind == "name_variant" else f"nearby {listed_name}, {abbr}.")
+    )
+    return fallback
+
+
 def scrape_one(city_entry, fields, session):
     city = city_entry["city"]
     state = city_entry["state"]
@@ -1031,7 +1248,15 @@ def scrape_cities(config, output_path, session=None):
         logger.critical("Scraping %d city-data profile(s)", len(config["cities"]))
         for city_entry in config["cities"]:
             try:
-                results.append(scrape_one(city_entry, config["fields"], session))
+                one = scrape_one(city_entry, config["fields"], session)
+                if (
+                    not one.get("ok")
+                    and one.get("error") == "City page not found"
+                    and not city_entry.get("slug")
+                    and not config.get("no_fallback")
+                ):
+                    one = apply_nearby_fallback(city_entry, config["fields"], session, one)
+                results.append(one)
             except Exception as exc:
                 logger.error("Failed %s, %s: %s", city_entry.get("city"), city_entry.get("state"), exc)
                 results.append({
@@ -1101,6 +1326,11 @@ def parse_args(argv=None):
         dest="headless",
         action="store_false",
         help="Show the browser window",
+    )
+    parser.add_argument(
+        "--no-fallback",
+        action="store_true",
+        help="Do not look up a listed nearby place when the requested city page is missing",
     )
     parser.set_defaults(headless=None)
     return parser.parse_args(argv)

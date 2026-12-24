@@ -8,6 +8,8 @@ Fetches city-data.com city profile and crime pages with Playwright, then extract
 
 City pages supply population, income, housing, cost of living, and education. Crime pages supply the City-Data crime index, yearly counts, and latest violent/property rates. If a crime URL 404s, the scraper falls back to the crime table on the city page when one exists.
 
+If city-data.com has no page for the requested town, the scraper looks up a listed place instead: a listed name variant of the same town when Census confirms it is within 5 miles, otherwise the nearest listed place in the same state within 15 miles. The result keeps the requested city and state and adds `fallback` metadata plus a `fallback_note`. Pass `--no-fallback` to leave a missing city as `ok: false`.
+
 ## Prerequisites
 
 - Python 3.12+
@@ -80,6 +82,7 @@ python scripts/city_data/city_data_scraper.py
 | `--delay FLOAT` | Seconds between HTTP requests |
 | `--timeout-ms INT` | Playwright navigation timeout |
 | `--headless` / `--no-headless` | Hide or show Chromium |
+| `--no-fallback` | Do not substitute a listed nearby place when the city page is missing |
 
 Flags overlay the input file. Unspecified flags leave the file values unchanged.
 
@@ -89,8 +92,13 @@ Flags overlay the input file. Unspecified flags leave the file values unchanged.
 2. Apply CLI overlays and require a non-empty `cities` list.
 3. Open one Chromium browser. Block images, fonts, media, and common ad/analytics hosts. Wait for `domcontentloaded` only (maps never go idle).
 4. For each city, fetch `/city/{City}-{State}.html`. If `crime` is requested, wait for `#crimeTab` when present, then fetch `/crime/crime-{City}-{State}.html` the same way. Yearly crime counts are read from that table (years as columns on the live site).
-5. Parse HTML with BeautifulSoup. Missing keys are omitted. A failed city page sets `ok: false` and the run continues.
-6. Write the JSON object atomically.
+5. If the city page is missing and fallback is enabled, look up a listed name variant or nearby place and scrape that listed page instead.
+6. Parse HTML with BeautifulSoup. Missing keys are omitted. A failed city page sets `ok: false` and the run continues.
+7. Write the JSON object atomically.
+
+## Publishing
+
+`scripts/city_data/publish_city_results.py` copies successful results into `public/city-data/<city-key>.json`. `scripts/city_data/commit_published_results.sh` commits those files to the `city-data-results` branch. `.github/workflows/city_data_publish.yml` runs every 15 minutes: it reads Property Portal's public `/api/public/city-data-needed` list, runs `city-data` through Script Manager, and publishes the new files. A manual `workflow_dispatch` can pass cities as `"City,ST"` values separated by semicolons.
 
 ```mermaid
 flowchart LR
@@ -139,7 +147,7 @@ Example output:
 
 | Function | Used by | Behavior |
 |----------|---------|----------|
-| `scrape_cities(config, output_path, session=None)` | CLI / other scripts | Fetch, parse, write, return payload |
+| `scrape_cities(config, output_path, session=None)` | CLI / other scripts | Fetch, parse, apply nearby fallback, write, return payload |
 | `scrape_one(city_entry, fields, session)` | `scrape_cities` | One city + optional crime page |
 | `parse_city_html(html, fields)` | `scrape_one` | Curated city-page groups |
 | `parse_crime_html(html)` | `scrape_one` | Crime index and yearly table |

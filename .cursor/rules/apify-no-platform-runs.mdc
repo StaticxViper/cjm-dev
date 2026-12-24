@@ -1,0 +1,18 @@
+---
+description: Do not run or push Apify Actors unless the user explicitly asks
+alwaysApply: true
+---
+
+# Do not run Actors on Apify
+
+Apify builds and tests Actors on push, and GitHub runs `actor_build.py check` plus Docker smoke. Start from those logs when something fails. Do not spend a platform run to see if an Actor works.
+
+Do not run these unless the user explicitly asks for that run:
+
+- `apify run`, `apify push`, `apify call`, `apify actors start`
+- `python scripts/apify-scripts/actor_build.py smoke --platform`
+- Any Apify MCP or subagent call whose purpose is to start, call, or pay for an Actor run
+
+Local checks stay in bounds: `python -m pytest unittests/` and `python scripts/apify-scripts/actor_build.py check`. Recorded fixtures replace a live platform run.
+
+If a platform log is needed, read the run that already happened. Change the Actor from that log. A new platform run is only for when the user asks for one.

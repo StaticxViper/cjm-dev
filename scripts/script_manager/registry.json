@@ -4,7 +4,8 @@
     "scripts/repo_map/**",
     "scripts/script_manager/**",
     "scripts/apify-scripts/actor_build.py",
-    "scripts/apify-scripts/*/platform_bundle/**"
+    "scripts/apify-scripts/*/platform_bundle/**",
+    "scripts/city_data/publish_city_results.py"
   ],
   "discover_roots": ["scripts", "helper_scripts"],
   "sinks": {
@@ -447,7 +448,8 @@
         {"arg": "--delay", "prompt": "Seconds between requests", "kind": "float"},
         {"arg": "--timeout-ms", "prompt": "Navigation timeout in milliseconds", "kind": "int"},
         {"arg": "--headless", "prompt": "Run headless?", "kind": "bool"},
-        {"arg": "--no-headless", "prompt": "Show the browser?", "kind": "bool"}
+        {"arg": "--no-headless", "prompt": "Show the browser?", "kind": "bool"},
+        {"arg": "--no-fallback", "prompt": "Skip nearby listed-place fallback?", "kind": "bool"}
       ]
     },
     {
