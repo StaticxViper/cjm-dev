@@ -71,6 +71,22 @@ class ChooseFallbackTests(unittest.TestCase):
         choice = scraper.choose_fallback_slug("Delran", "NJ", ["Clementon"], {**PLACES, "clementon": (39.8, -75.0)})
         self.assertIsNone(choice)
 
+    def test_hyphenated_slug_does_not_borrow_another_listed_city(self):
+        places = {
+            "east orange": (40.767323, -74.204868),
+            "orange": (40.7680000, -74.2320000),
+        }
+        choice = scraper.choose_fallback_slug(
+            "East Orange", "NJ", ["Orange-Park", "Orange"], places
+        )
+        self.assertEqual(choice[0], "Orange")
+        self.assertEqual(choice[1], "nearby")
+
+    def test_name_variant_can_use_head_centroid_when_short_name_is_unlisted(self):
+        places = {k: v for k, v in PLACES.items() if k != "moorestown-lenola"}
+        choice = scraper.choose_fallback_slug("Delran", "NJ", SLUGS, places)
+        self.assertEqual(choice[0], "Moorestown-Lenola")
+
 
 class ListedSlugTests(unittest.TestCase):
     def test_reads_bigger_and_smaller_lists(self):
@@ -115,12 +131,27 @@ class ApplyFallbackTests(unittest.TestCase):
         self.assertEqual(result["fallback"]["listed_slug"], "Moorestown-Lenola")
         self.assertIn("Delran, NJ", result["fallback_note"])
         self.assertIn("nearby", result["fallback_note"])
+        self.assertIn("Moorestown-Lenola", result["fallback_note"])
 
     def test_missing_town_without_fallback_stays_not_found(self):
         results, _ = self.run_scrape([{"city": "Delran", "state": "NJ"}], {})
         self.assertFalse(results[0]["ok"])
         self.assertEqual(results[0]["error"], "City page not found")
         self.assertFalse(results[0]["fallback"]["used"])
+
+    def test_no_fallback_leaves_missing_city_not_found(self):
+        session = FakeSession({})
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out.json"
+            with mock.patch.object(scraper, "listed_slugs_for_state", side_effect=AssertionError("fallback lookup")), mock.patch.object(scraper, "_census_places", side_effect=AssertionError("census lookup")):
+                payload = scraper.scrape_cities(
+                    {"cities": [{"city": "Delran", "state": "NJ"}], "fields": ["population"], "no_fallback": True},
+                    out,
+                    session=session,
+                )
+        self.assertFalse(payload["results"][0]["ok"])
+        self.assertEqual(payload["results"][0]["error"], "City page not found")
+        self.assertNotIn("fallback", payload["results"][0])
 
     def test_found_city_is_unchanged(self):
         results, session = self.run_scrape(
@@ -146,6 +177,7 @@ class PublisherTests(unittest.TestCase):
                 "scraped_at": "2026-12-22T00:00:00+00:00",
                 "results": [
                     {"city": "Delran", "state": "NJ", "ok": True, "population": {"total": 1},
+                     "urls": {"city": "https://www.city-data.com/city/Delran-New-Jersey.html"},
                      "fallback_note": "note", "internal": "x"},
                     {"city": "Nowhere", "state": "NJ", "ok": False, "error": "City page not found"},
                 ],
@@ -155,11 +187,63 @@ class PublisherTests(unittest.TestCase):
             self.assertFalse((dest / "nowhere-nj.json").exists())
             record = json.loads((dest / "delran-nj.json").read_text())
             self.assertEqual(record["fallback_note"], "note")
+            self.assertEqual(record["urls"]["city"], "https://www.city-data.com/city/Delran-New-Jersey.html")
             self.assertNotIn("internal", record)
             self.assertEqual(record["scraped_at"], "2026-12-22T00:00:00+00:00")
             index_before = (dest / "index.json").read_text()
             publisher.main(["--input", str(src), "--dest", str(dest)])
             self.assertEqual((dest / "index.json").read_text(), index_before)
+
+    def test_publisher_runs_as_a_script(self):
+        import subprocess
+
+        result = subprocess.run(
+            [sys.executable, str(REPO / "scripts/city_data/publish_city_results.py"), "--help"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("--input", result.stdout)
+
+
+class CensusCacheTests(unittest.TestCase):
+    def tearDown(self):
+        scraper._census_cache.pop("NJ", None)
+
+    def test_partial_layer_failure_is_not_cached(self):
+        scraper._census_cache.pop("NJ", None)
+        calls = {"n": 0}
+
+        def fake_get(url, timeout=30):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise OSError("layer down")
+            return json.dumps({
+                "features": [{
+                    "attributes": {"BASENAME": "Delran", "CENTLAT": "40.0", "CENTLON": "-74.9"},
+                }],
+            })
+
+        with mock.patch.object(scraper, "_http_get", side_effect=fake_get):
+            first = scraper._census_places("NJ")
+            self.assertNotIn("NJ", scraper._census_cache)
+            scraper._census_places("NJ")
+        self.assertIn("delran", first)
+        self.assertGreater(calls["n"], 3)
+
+    def test_complete_lookup_is_cached(self):
+        scraper._census_cache.pop("NJ", None)
+        payload = json.dumps({
+            "features": [{
+                "attributes": {"BASENAME": "Delran", "CENTLAT": "40.0", "CENTLON": "-74.9"},
+            }],
+        })
+        with mock.patch.object(scraper, "_http_get", return_value=payload) as get:
+            scraper._census_places("NJ")
+            scraper._census_places("NJ")
+        self.assertEqual(get.call_count, 3)
+        self.assertIn("NJ", scraper._census_cache)
 
 
 if __name__ == "__main__":

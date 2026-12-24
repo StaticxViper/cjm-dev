@@ -7,7 +7,7 @@ without any token. The city key matches Property Portal's cityKey():
 lower-case city with non-alphanumerics turned into "-", then "-", then the
 lower-case state abbreviation.
 
-Import main() from this module to publish; it is a helper, not a Script Manager script.
+Run this file, or import main(), to publish. It is a helper, not a Script Manager script.
 """
 from __future__ import annotations
 
@@ -89,5 +89,9 @@ def main(argv=None) -> int:
         index_path.write_text(json.dumps({"cities": keys}, indent=2) + "\n", encoding="utf-8")
     print(f"Published {len(written)} city file(s): {', '.join(written)}")
     return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
 
 

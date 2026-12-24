@@ -364,6 +364,7 @@ def normalize_config(data):
         raise ValueError("timeout_ms must be > 0.")
 
     out["headless"] = bool(out.get("headless", True))
+    out["no_fallback"] = bool(out.get("no_fallback", False))
     return out
 
 
@@ -407,6 +408,8 @@ def resolve_config(args):
         base["timeout_ms"] = args.timeout_ms
     if args.headless is not None:
         base["headless"] = args.headless
+    if getattr(args, "no_fallback", False):
+        base["no_fallback"] = True
     return normalize_config(base)
 
 
@@ -1074,10 +1077,26 @@ def _place_point(places, name):
     return places.get(head)
 
 
+def _listed_place_point(places, slug, slugs):
+    """Centroid for a listed slug. Do not borrow another listed city's point."""
+    key = slug.replace("-", " ").strip().lower()
+    if key in places:
+        return places[key]
+    hyphen_key = slug.strip().lower()
+    if hyphen_key in places:
+        return places[hyphen_key]
+    head = re.split(r"[-\s]", hyphen_key)[0]
+    listed = {s.lower() for s in slugs} | {s.replace("-", " ").lower() for s in slugs}
+    # Moorestown-Lenola can use Moorestown's centroid when Moorestown itself is not listed.
+    if head and slug.lower() != head and head not in listed:
+        return places.get(head)
+    return None
+
+
 def _listed_display_name(slug, state):
     """Display name city-data.com uses for a listed slug, falling back to the slug text."""
     names = _state_index_names.get(normalize_state(state)[0], {})
-    return names.get(slug) or slug.replace("-", " ")
+    return names.get(slug) or slug
 
 
 def choose_fallback_slug(city, state, slugs, places):
@@ -1099,7 +1118,7 @@ def choose_fallback_slug(city, state, slugs, places):
         return None
     best = None
     for slug in slugs:
-        point = _place_point(places, slug.replace("-", " "))
+        point = _listed_place_point(places, slug, slugs)
         if not point:
             continue
         distance = _miles(origin, point)
@@ -1307,6 +1326,11 @@ def parse_args(argv=None):
         dest="headless",
         action="store_false",
         help="Show the browser window",
+    )
+    parser.add_argument(
+        "--no-fallback",
+        action="store_true",
+        help="Do not look up a listed nearby place when the requested city page is missing",
     )
     parser.set_defaults(headless=None)
     return parser.parse_args(argv)
